@@ -1,110 +1,266 @@
-# 🔍 Smart Insect Identifier & AI Insights
+# Smart Insect Identifier & AI Insights
 
-Aplikasi ini adalah sistem identifikasi serangga berbasis AI yang menggabungkan kekuatan **Computer Vision** (PyTorch) untuk klasifikasi spesies dan **Generative AI** (Google Gemini 3 Flash) untuk memberikan wawasan mendalam seperti taksonomi, habitat, dan fakta unik secara real-time.
+Smart Insect Identifier & AI Insights adalah aplikasi berbasis Artificial Intelligence yang mampu mengidentifikasi spesies serangga dari gambar menggunakan Deep Learning dan memberikan informasi tambahan secara otomatis menggunakan Google Gemini. Sistem ini menggabungkan model klasifikasi citra berbasis EfficientNet-B3 dengan Gemini 2.5 Flash Lite untuk menghasilkan informasi seperti taksonomi, habitat, peran ekologis, dan fakta unik mengenai serangga yang terdeteksi.
 
-## ✨ Fitur Utama
+## Fitur Utama
 
-*   **Identifikasi Akurat**: Menggunakan model Deep Learning yang dioptimalkan untuk klasifikasi spesies serangga.
-*   **AI Thinking & Grounding**: Terintegrasi dengan Gemini 2.5 Flash Lite untuk mendapatkan informasi medis/biologis yang akurat.
-*   **UI Modern & Minimalis**: Antarmuka berbasis web yang elegan dengan *glassmorphism* dan dukungan penuh *Markdown rendering*.
-*   **Robust Backend**: Dibangun dengan FastAPI yang mendukung *asynchronous processing* dan sistem *error handling* (Graceful Degradation).
-*   **Cross-Platform Ready**: Model dapat dijalankan di lingkungan CPU maupun GPU.
+- Identifikasi spesies serangga menggunakan model EfficientNet-B3 berbasis PyTorch.
+- Menampilkan prediksi utama beserta Top-3 prediction dan confidence score.
+- Integrasi Gemini 2.5 Flash Lite untuk menghasilkan AI Insights.
+- Menggunakan Google Search Grounding untuk meningkatkan relevansi informasi yang diberikan Gemini.
+- Mendukung ThinkingConfig untuk menghasilkan jawaban yang lebih terstruktur.
+- Fallback mechanism sehingga hasil prediksi tetap tersedia ketika layanan Gemini mengalami gangguan atau limit API.
+- Antarmuka web modern menggunakan Next.js dan Tailwind CSS.
+- Mendukung Markdown Rendering menggunakan React Markdown.
 
-## 🛠️ Tech Stack
+## Teknologi yang Digunakan
 
 ### Backend
-*   **Framework**: FastAPI (Python)
-*   **ML Engine**: PyTorch (TorchScript)
-*   **LLM SDK**: Google GenAI SDK (`google-genai`)
-*   **Image Processing**: Pillow
+
+- FastAPI
+- PyTorch
+- TorchScript
+- Google GenAI SDK
+- Pillow
+- Python Dotenv
 
 ### Frontend
-*   **Framework**: Next.js 14+ (TypeScript)
-*   **Styling**: Tailwind CSS & Tailwind Typography
-*   **Markdown**: React Markdown
 
-## 🚀 Persiapan & Instalasi
+- Next.js
+- TypeScript
+- Tailwind CSS
+- React Markdown
 
-### 1. Prasyarat
-*   Python 3.10+
-*   Node.js 18+
-*   Google AI Studio API Key ([Dapatkan di sini](https://aistudio.google.com/))
+### AI & Machine Learning
 
-### 2. Setup Backend
-1. Masuk ke direktori backend:
-   ```bash
-   cd backend
-   ```
+- EfficientNet-B3 (Transfer Learning)
+- Gemini 2.5 Flash Lite
+- Google Search Grounding
 
-2. Buat virtual environment dan aktifkan:
-   ```bash
-   python -m venv env
-   # Windows: env\Scripts\activate | Mac/Linux: source env/bin/activate
-   ```
+---
 
+## Model Information
 
-3. Instal dependensi:
-   ```bash
-   pip install -r requirements.txt
-   ```
+| Parameter | Value |
+|------------|------------|
+| Model | EfficientNet-B3 |
+| Framework | PyTorch |
+| Input Size | 300 × 300 |
+| Number of Classes | 118 |
+| Best Validation Accuracy | 83.49% |
+| Test Accuracy | 83.62% |
+| Export Format | TorchScript (.pt) |
 
+---
 
-4. Buat file `.env` di dalam folder `backend/` dan masukkan API Key Anda:
-   ```env
-   GEMINI_API_KEY=YOUR_API_KEY_HERE
-   ```
+## Installation
 
+### Prerequisites
 
-5. Pastikan model berada di folder `artifacts/`.
+Pastikan perangkat telah terinstall:
 
+- Python 3.10+
+- Node.js 18+
+- npm
+- Google AI Studio API Key
 
-### 3. Setup Frontend
+Google AI Studio:
 
-1. Masuk ke direktori frontend:
-   ```bash
-   cd frontend
-  
-   ```
+https://aistudio.google.com
 
-2. Instal dependensi:
-   ```bash
-   npm install
-   ```
+---
 
-## 🏃 Menjalankan Aplikasi
+## Backend Setup
 
-1. **Jalankan Backend**:
+Masuk ke folder backend:
+
 ```bash
-# Di dalam folder backend
-uvicorn main:app --reload
-
+cd backend
 ```
 
-API akan berjalan di `http://127.0.0.1:8000`
+Buat virtual environment:
 
-
-2. **Jalankan Frontend**:
 ```bash
-# Di dalam folder frontend
+python -m venv env
+```
+
+Aktifkan virtual environment:
+
+### Windows
+
+```bash
+env\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+source env/bin/activate
+```
+
+Install dependency:
+
+```bash
+pip install -r requirements.txt
+```
+
+Buat file `.env` pada folder backend:
+
+```env
+GEMINI_API_KEY=YOUR_API_KEY
+```
+
+Pastikan file berikut tersedia pada folder `backend/artifacts/`:
+
+```text
+artifacts/
+├── model_scripted.pt
+└── model_metadata.json
+```
+
+Jalankan backend:
+
+```bash
+uvicorn main:app --reload
+```
+
+Backend akan berjalan pada:
+
+```text
+http://127.0.0.1:8000
+```
+
+Dokumentasi API:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+---
+
+## Frontend Setup
+
+Masuk ke folder frontend:
+
+```bash
+cd frontend
+```
+
+Install dependency:
+
+```bash
+npm install
+```
+
+Jalankan frontend:
+
+```bash
 npm run dev
 ```
 
-Buka `http://localhost:3000` di browser Anda.
-
-
-## 📁 Struktur Proyek
+Frontend akan berjalan pada:
 
 ```text
-insect-analyzer/
-├── backend/
-│   ├── artifacts/           # Model
-│   ├── main.py              # Entry point FastAPI
-│   ├── ml_service.py        # Logika Inference PyTorch
-│   ├── gemini_service.py    # Integrasi SDK Gemini
-│   └── .env                 # API Keys (Secret)
-└── frontend/
-    ├── app/                 # Next.js App Router
-    ├── components/          # Reusable UI Components
-    ├── tailwind.config.ts   # Konfigurasi Styling
-    └── package.json
+http://localhost:3000
 ```
+
+---
+
+## Alur Kerja Sistem
+
+1. Pengguna mengunggah gambar serangga melalui frontend.
+2. Gambar dikirim ke backend FastAPI.
+3. Backend melakukan preprocessing gambar.
+4. EfficientNet-B3 melakukan klasifikasi spesies serangga.
+5. Hasil prediksi dikirim ke Gemini 2.5 Flash Lite.
+6. Gemini menghasilkan AI Insights menggunakan ThinkingConfig dan Google Search Grounding.
+7. Hasil prediksi dan AI Insights ditampilkan kepada pengguna.
+8. Jika Gemini tidak tersedia, sistem tetap menampilkan hasil prediksi menggunakan fallback mechanism.
+
+---
+
+## API Endpoint
+
+### Health Check
+
+```http
+GET /health
+```
+
+Contoh Response:
+
+```json
+{
+  "status": "ok",
+  "model_loaded": true,
+  "gemini_enabled": true
+}
+```
+
+### Analyze Image
+
+```http
+POST /analyze
+```
+
+Request:
+
+```form-data
+file: image.jpg
+```
+
+Contoh Response:
+
+```json
+{
+  "top_prediction": "ladybug",
+  "predictions": [
+    {
+      "class": "ladybug",
+      "confidence": 82.39,
+      "probability": 0.8239
+    }
+  ],
+  "ai_insight": "..."
+}
+```
+
+---
+
+## Project Structure
+
+```text
+Final-ML-Lab-2026/
+├── backend/
+│   ├── artifacts/
+│   │   ├── model_scripted.pt
+│   │   └── model_metadata.json
+│   ├── gemini_service.py
+│   ├── ml_service.py
+│   ├── main.py
+│   ├── requirements.txt
+│   └── .env
+│
+├── frontend/
+│   ├── app/
+│   ├── components/
+├── frontend/
+│   ├── app/
+│   ├── components/
+│   ├── public/
+│   ├── package.json
+│   └── tailwind.config.ts
+│
+└── README.md
+```
+
+## Authors
+
+Nadia Maghdalena
+
+Informatics Undergraduate Student  
+Universitas Syiah Kuala
+
+## License
+
+This project was developed for the Final Project of the Machine Learning Laboratory course.
